@@ -601,3 +601,220 @@ section.band-soft {
   object-fit: contain;
   margin-bottom: 0.75rem;
 }
+
+/* Gäste-Pinnwand & betreute Rassen */
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-btn {
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--pet-border);
+  background: var(--pet-surface);
+  color: var(--pet-charcoal);
+  font-family: var(--pet-font);
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.filter-btn:hover,
+.filter-btn:focus-visible {
+  border-color: var(--pet-green-dark);
+  color: var(--pet-green-dark);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--pet-green-dark);
+  border-color: var(--pet-green-dark);
+  color: #fff;
+}
+
+.pinboard {
+  background: #f5f1e6;
+  border: 1px solid #e2dccb;
+  border-radius: var(--pet-radius-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  margin-bottom: 1.75rem;
+}
+
+.pinboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.35rem;
+}
+
+.pin-card {
+  position: relative;
+  margin: 0;
+  background: var(--pet-surface);
+  border: 1px solid var(--pet-border);
+  border-radius: 0.9rem;
+  padding: 0.7rem 0.7rem 1rem;
+  box-shadow: 0 8px 20px rgba(41, 48, 56, 0.07);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  view-transition-class: pin-card;
+}
+
+.pin-card[hidden] {
+  display: none;
+}
+
+.pin-card::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pet-green-dark);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
+}
+
+.pin-card:nth-child(odd) {
+  transform: rotate(-1deg);
+}
+
+.pin-card:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.pin-card:hover {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: 0 12px 26px rgba(20, 114, 83, 0.12);
+}
+
+.pin-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.55rem;
+  margin-bottom: 0.7rem;
+}
+
+.pin-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--pet-green-dark);
+  background: var(--pet-soft);
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.35rem;
+}
+
+.pin-card figcaption strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--pet-charcoal);
+  line-height: 1.25;
+}
+
+.pin-card figcaption span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--pet-muted);
+  margin-top: 0.2rem;
+}
+
+.breed-clusters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.25rem;
+}
+
+.breed-cluster {
+  background: var(--pet-surface);
+  border: 1.5px solid var(--pet-border);
+  border-radius: var(--pet-radius);
+  padding: 1.35rem;
+  transition: opacity 180ms ease, border-color 180ms ease;
+}
+
+.breed-cluster.is-dimmed {
+  opacity: 0.45;
+}
+
+.breed-cluster.is-active {
+  border-color: var(--pet-green-dark);
+}
+
+.breed-cluster-meta {
+  font-size: 0.86rem;
+  color: var(--pet-muted);
+  margin-bottom: 0.85rem;
+}
+
+.breed-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.breed-chips li {
+  font-size: 0.86rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  background: var(--pet-soft);
+  color: var(--pet-charcoal);
+  font-weight: 500;
+}
+
+::view-transition-group(.pin-card) {
+  animation-duration: 0.35s;
+  animation-timing-function: ease-in-out;
+}
+
+::view-transition-new(.pin-card):only-child {
+  animation: pin-in 0.3s ease-out;
+}
+
+::view-transition-old(.pin-card):only-child {
+  animation: pin-out 0.22s ease-in;
+}
+
+@keyframes pin-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes pin-out {
+  to {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  .pin-card:nth-child(odd),
+  .pin-card:nth-child(even),
+  .pin-card:hover {
+    transform: none;
+  }
+}

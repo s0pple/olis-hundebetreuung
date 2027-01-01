@@ -126,7 +126,7 @@
       <nav class="site-nav" aria-label="Hauptnavigation">
         <a href="#angebot">Angebot</a>
         <a href="#preise">Preise</a>
-        <a href="#ablauf">Ablauf</a>
+        <a href="#erfahrung">Erfahrung</a>
         <a href="#bewertungen">Bewertungen</a>
         <a href="#faq">FAQ</a>
         <a class="btn" href="#kontakt">Anfragen</a>
@@ -318,8 +318,132 @@
       </div>
     </section>
 
+    <!-- Erfahrung & Gäste-Pinnwand nach Grösse -->
+    <section id="erfahrung" class="band">
+      <div class="container">
+        <div class="section-head">
+          <h2>Erfahrung mit verschiedensten Rassen &amp; Grössen</h2>
+          <p>Vom 6 Monate alten Junghund bis zum 17-jährigen Senior: Hier siehst du, welche Grössen und Rassen regelmässig bei mir zu Gast sind. (Die Beispielkarten ersetzen wir schrittweise durch freigegebene Kundenfotos.)</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Betreute Hunde nach Grösse filtern">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Alle Grössen</button>
+          <button type="button" class="filter-btn" data-filter="klein" aria-pressed="false">Klein (bis 10 kg)</button>
+          <button type="button" class="filter-btn" data-filter="mittel" aria-pressed="false">Mittel (10–25 kg)</button>
+          <button type="button" class="filter-btn" data-filter="gross" aria-pressed="false">Gross (ab 25 kg)</button>
+        </div>
+
+        <div class="pinboard" aria-label="Gäste-Pinnwand">
+          <div class="pinboard-grid">
+            <figure class="pin-card" data-size="klein" style="view-transition-name: pin-klein-1;">
+              <img src="assets/img/pinnwand/klein-1.svg" alt="Platzhalter kleine Hunde – Französische Bulldogge und Rauhaardackel" width="400" height="300" loading="lazy">
+              <figcaption>
+                <span class="pin-tag">Klein · bis 10 kg</span>
+                <strong>Französische Bulldogge &amp; Dackel</strong>
+                <span>Gemütliche Begleiter &amp; charakterstarke Kleinhunde</span>
+              </figcaption>
+            </figure>
+
+            <figure class="pin-card" data-size="klein" style="view-transition-name: pin-klein-2;">
+              <img src="assets/img/pinnwand/klein-2.svg" alt="Platzhalter kleine Hunde und Senioren – Foxterrier, Shih Tzu und Yorkshire Terrier" width="400" height="300" loading="lazy">
+              <figcaption>
+                <span class="pin-tag">Klein · auch Senioren</span>
+                <strong>Foxterrier, Shih Tzu &amp; Yorkshire</strong>
+                <span>Ruhige Routine, Kuschelplätze &amp; Seniorenbetreuung</span>
+              </figcaption>
+            </figure>
+
+            <figure class="pin-card" data-size="mittel" style="view-transition-name: pin-mittel-1;">
+              <img src="assets/img/pinnwand/mittel-1.svg" alt="Platzhalter mittelgrosse Hunde – Labradoodle und Mittelpudel" width="400" height="300" loading="lazy">
+              <figcaption>
+                <span class="pin-tag">Mittel · 10–25 kg</span>
+                <strong>Labradoodle &amp; Pudel-Mix</strong>
+                <span>Verspielt, lernfreudig &amp; menschenbezogen</span>
+              </figcaption>
+            </figure>
+
+            <figure class="pin-card" data-size="mittel" style="view-transition-name: pin-mittel-2;">
+              <img src="assets/img/pinnwand/mittel-2.svg" alt="Platzhalter aktive mittelgrosse Hunde – Australian Shepherd, Appenzeller und Whippet" width="400" height="300" loading="lazy">
+              <figcaption>
+                <span class="pin-tag">Mittel · Aktiv</span>
+                <strong>Australian Shepherd &amp; Appenzeller</strong>
+                <span>Viel Auslauf im Garten &amp; klare Ruhephasen</span>
+              </figcaption>
+            </figure>
+
+            <figure class="pin-card" data-size="gross" style="view-transition-name: pin-gross-1;">
+              <img src="assets/img/pinnwand/gross-1.svg" alt="Platzhalter grosse Hunde – Labrador, Goldendoodle und Goldador" width="400" height="300" loading="lazy">
+              <figcaption>
+                <span class="pin-tag">Gross · ab 25 kg</span>
+                <strong>Labrador, Goldador &amp; Goldendoodle</strong>
+                <span>Offene, soziale Familienhunde mit viel Bewegungsfreude</span>
+              </figcaption>
+            </figure>
+
+            <figure class="pin-card" data-size="gross" style="view-transition-name: pin-gross-2;">
+              <img src="assets/img/pinnwand/gross-2.svg" alt="Platzhalter grosse kräftige Rassen – Riesenschnauzer, Gordon Setter und Bergamasker" width="400" height="300" loading="lazy">
+              <figcaption>
+                <span class="pin-tag">Gross · Kräftig</span>
+                <strong>Riesenschnauzer, Setter &amp; Bergamasker</strong>
+                <span>Ruhige, verlässliche Führung auf Augenhöhe</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="breed-clusters">
+          <article class="breed-cluster" data-cluster="klein">
+            <h3>Kleine Hunde</h3>
+            <p class="breed-cluster-meta">Bis ca. 10 kg · auch sensible &amp; ältere Hunde</p>
+            <ul class="breed-chips">
+              <li>Französische Bulldogge</li>
+              <li>Rauhaardackel</li>
+              <li>Foxterrier</li>
+              <li>Shih Tzu</li>
+              <li>Yorkshire Terrier</li>
+              <li>Cavalier King Charles</li>
+              <li>Bolognese-Mix</li>
+              <li>Jack-Russell-Mix</li>
+            </ul>
+          </article>
+
+          <article class="breed-cluster" data-cluster="mittel">
+            <h3>Mittelgrosse Hunde</h3>
+            <p class="breed-cluster-meta">Ca. 10–25 kg · verspielt, aktiv &amp; verschmust</p>
+            <ul class="breed-chips">
+              <li>Labradoodle</li>
+              <li>Australian Shepherd</li>
+              <li>Mittelpudel &amp; Pudel-Mix</li>
+              <li>Appenzeller</li>
+              <li>Whippet</li>
+              <li>Shiba Inu</li>
+              <li>Segugio Italiano</li>
+              <li>Boxermischling</li>
+              <li>Mischlinge</li>
+            </ul>
+          </article>
+
+          <article class="breed-cluster" data-cluster="gross">
+            <h3>Grosse Hunde</h3>
+            <p class="breed-cluster-meta">Ab ca. 25 kg · viel Platz &amp; ruhige Führung</p>
+            <ul class="breed-chips">
+              <li>Labrador Retriever</li>
+              <li>Goldendoodle</li>
+              <li>Goldador</li>
+              <li>Königspudel</li>
+              <li>Riesenschnauzer</li>
+              <li>Gordon Setter</li>
+              <li>Bergamasker</li>
+              <li>Pointer</li>
+              <li>Husky-Mix</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Bewertungen -->
-    <section id="bewertungen" class="band">
+    <section id="bewertungen" class="band band-soft">
       <div class="container">
         <div class="section-head">
           <h2>Was Hundehalter sagen</h2>
@@ -348,7 +472,7 @@
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="band band-soft">
+    <section id="faq" class="band">
       <div class="container">
         <div class="section-head">
           <h2>Häufige Fragen</h2>
@@ -375,7 +499,7 @@
     </section>
 
     <!-- Kontakt (100 % ohne offene Handynummer / Strasse) -->
-    <section id="kontakt" class="band">
+    <section id="kontakt" class="band band-soft">
       <div class="container contact-layout">
         <div>
           <h2>Unverbindlich anfragen</h2>
@@ -466,6 +590,38 @@
 
   <script>
     (() => {
+      // Gäste-Pinnwand Filter mit progressiver View-Transition-Unterstützung
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const pinCards = document.querySelectorAll(".pin-card");
+      const clusters = document.querySelectorAll(".breed-cluster");
+
+      if (filterButtons.length) {
+        const applyFilter = (selected) => {
+          filterButtons.forEach((btn) => {
+            btn.setAttribute("aria-pressed", btn.dataset.filter === selected ? "true" : "false");
+          });
+          pinCards.forEach((card) => {
+            card.hidden = selected !== "all" && card.dataset.size !== selected;
+          });
+          clusters.forEach((cluster) => {
+            const match = selected === "all" || cluster.dataset.cluster === selected;
+            cluster.classList.toggle("is-dimmed", !match);
+            cluster.classList.toggle("is-active", selected !== "all" && match);
+          });
+        };
+
+        filterButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const selected = btn.dataset.filter;
+            if (document.startViewTransition) {
+              document.startViewTransition(() => applyFilter(selected));
+            } else {
+              applyFilter(selected);
+            }
+          });
+        });
+      }
+
       const form = document.getElementById("contact-form");
       const statusBox = document.getElementById("form-status");
       if (!form) return;
