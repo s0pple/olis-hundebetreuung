@@ -488,7 +488,7 @@
           </details>
           <details>
             <summary>Was muss ich zur Betreuung mitbringen?</summary>
-            <p>Das gewohnte Futter (inkl. allfälliger Medikamente), Leine/Geschirr sowie auf Wunsch das eigene Bettchen oder eine vertraute Decke.</p>
+            <p>Das gewohnte Futter (inkl. allfälliger Medikamente), Leine oder Geschirr sowie gerne das eigene Bettchen oder eine vertraute Decke. Der gewohnte Geruch hilft vielen Hunden, sich noch schneller wohlzufühlen.</p>
           </details>
           <details>
             <summary>Warum steht hier keine Strasse oder Handynummer?</summary>
@@ -533,27 +533,48 @@
             </div>
           </div>
 
-          <div class="form-row">
-            <div class="field">
-              <label for="service">Gewünschte Betreuung *</label>
-              <select id="service" name="service" required data-error="service-error">
-                <option value="">Bitte wählen …</option>
-                <option value="Tagesbetreuung">Tagesbetreuung (Hund)</option>
-                <option value="Ferienbetreuung">Ferienbetreuung / Übernachtung</option>
-                <option value="Katzenbesuch">Katzenbesuch vor Ort</option>
-                <option value="Kennenlernen">Unverbindliches Kennenlernen</option>
-              </select>
-              <div id="service-error" class="error-msg"><span role="img" aria-label="Fehler">❌</span> Bitte wähle eine Betreuungsart aus.</div>
+          <fieldset class="service-fieldset">
+            <legend>Gewünschte Betreuung *</legend>
+            <div class="service-options">
+              <label class="service-option">
+                <input type="radio" name="service" value="Tagesbetreuung" required checked>
+                <span class="service-tile">
+                  <img src="assets/icons/daycare.webp" alt="" width="32" height="32" loading="lazy">
+                  <span>Tagesbetreuung</span>
+                </span>
+              </label>
+              <label class="service-option">
+                <input type="radio" name="service" value="Ferienbetreuung">
+                <span class="service-tile">
+                  <img src="assets/icons/overnight_boarding.webp" alt="" width="32" height="32" loading="lazy">
+                  <span>Ferienbetreuung</span>
+                </span>
+              </label>
+              <label class="service-option">
+                <input type="radio" name="service" value="Katzenbesuch">
+                <span class="service-tile">
+                  <img src="assets/icons/drop_in.webp" alt="" width="32" height="32" loading="lazy">
+                  <span>Katzenbesuch</span>
+                </span>
+              </label>
+              <label class="service-option">
+                <input type="radio" name="service" value="Kennenlernen">
+                <span class="service-tile">
+                  <img src="assets/icons/brand-mark.webp" alt="" width="32" height="32" loading="lazy">
+                  <span>Kennenlernen</span>
+                </span>
+              </label>
             </div>
-            <div class="field">
-              <label for="phone">Telefon / WhatsApp (optional)</label>
-              <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="z. B. 079 …">
-            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="phone">Telefon / WhatsApp (optional)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="z. B. 079 …">
           </div>
 
           <div class="field">
             <label for="message">Infos zu deinem Tier &amp; Wunschdaten *</label>
-            <span id="msg-hint" class="hint">Rasse, Alter, Geschlecht/Kastration, Verträglichkeit &amp; gewünschte Daten</span>
+            <span id="msg-hint" class="hint">Gerne einfach in Stichworten (Rasse, Alter, Wunschdaten), den Rest klären wir im Gespräch.</span>
             <textarea id="message" name="message" rows="4" required aria-describedby="msg-hint" data-error="message-error"></textarea>
             <div id="message-error" class="error-msg"><span role="img" aria-label="Fehler">❌</span> Bitte schreib kurz ein paar Infos zu deinem Hund und den Daten.</div>
           </div>
