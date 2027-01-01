@@ -35,6 +35,7 @@
   --pet-radius-lg: 2rem;
   --pet-font: "Fredoka", system-ui, -apple-system, sans-serif;
   --max-w: 1100px;
+  --header-h: 4.5rem;
 }
 
 *,
@@ -45,7 +46,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: var(--header-h);
 }
 
 body {
@@ -111,7 +112,7 @@ p {
 }
 
 .header-inner {
-  min-height: 4.5rem;
+  height: var(--header-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
