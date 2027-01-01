@@ -356,19 +356,50 @@ section.band-soft {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.price-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.price-card-head h3 {
+  margin-bottom: 0.2rem;
 }
 
 .price-value {
   font-size: 1.75rem;
   font-weight: 600;
   color: var(--pet-green-dark);
-  margin: 0.4rem 0 0.75rem;
+  margin: 0.15rem 0 0;
 }
 
 .price-value small {
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--pet-muted);
+}
+
+.price-cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--pet-green-dark);
+  text-decoration: none;
+  padding-top: 0.25rem;
+}
+
+.price-cta:hover,
+.price-cta:focus-visible {
+  color: var(--pet-green-hover);
+  text-decoration: underline;
 }
 
 .check-list {
@@ -673,10 +704,10 @@ section.band-soft {
 }
 
 .service-icon {
-  width: 56px;
-  height: 56px;
+  width: 76px;
+  height: 76px;
   object-fit: contain;
-  margin-bottom: 0.75rem;
+  flex-shrink: 0;
 }
 
 /* Gäste-Pinnwand & betreute Rassen */
