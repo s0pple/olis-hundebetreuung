@@ -81,11 +81,13 @@ h4 {
 }
 
 h1 {
-  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  font-size: clamp(1.9rem, 5vw, 3.25rem);
+  text-wrap: balance;
 }
 
 h2 {
-  font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+  font-size: clamp(1.55rem, 3.5vw, 2.3rem);
+  text-wrap: balance;
 }
 
 h3 {
@@ -387,14 +389,12 @@ section.band-soft {
 
 .included-bar {
   margin-top: 1.25rem;
-  padding: 1rem 1.35rem;
+  padding: 1.15rem 1.35rem;
   background: var(--pet-surface);
   border: 1px solid var(--pet-border);
   border-radius: var(--pet-radius);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.25rem;
+  display: grid;
+  gap: 0.65rem;
   font-size: 0.92rem;
   color: var(--pet-muted);
 }
@@ -403,8 +403,21 @@ section.band-soft {
   color: var(--pet-charcoal);
 }
 
-.included-bar span::before {
-  content: "✓ ";
+.included-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.45rem 1.25rem;
+}
+
+.included-list span {
+  display: grid;
+  grid-template-columns: 1.15rem 1fr;
+  gap: 0.25rem;
+  align-items: baseline;
+}
+
+.included-list span::before {
+  content: "✓";
   color: var(--pet-green-dark);
   font-weight: 700;
 }
@@ -437,8 +450,15 @@ section.band-soft {
   font-size: 0.95rem;
 }
 
+.check-list li {
+  display: grid;
+  grid-template-columns: 1.15rem 1fr;
+  gap: 0.25rem;
+  align-items: baseline;
+}
+
 .check-list li::before {
-  content: "✓ ";
+  content: "✓";
   color: var(--pet-green-dark);
   font-weight: 700;
 }
@@ -595,6 +615,7 @@ section.band-soft {
   height: 32px;
   object-fit: contain;
   flex-shrink: 0;
+  mix-blend-mode: multiply;
 }
 
 .service-option:hover .service-tile {
@@ -733,6 +754,7 @@ section.band-soft {
   height: 68px;
   object-fit: contain;
   flex-shrink: 0;
+  mix-blend-mode: multiply;
 }
 
 /* Gäste-Pinnwand & betreute Rassen */
@@ -858,7 +880,7 @@ section.band-soft {
   line-height: 1.25;
 }
 
-.pin-card figcaption span {
+.pin-card figcaption span:not(.pin-tag) {
   display: block;
   font-size: 0.85rem;
   color: var(--pet-muted);
@@ -935,6 +957,59 @@ section.band-soft {
   to {
     opacity: 0;
     transform: scale(0.92);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 1.75rem 0 2.25rem;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn,
+  #contact-form button[type="submit"] {
+    width: 100%;
+  }
+
+  .pinboard {
+    padding: 1rem;
+  }
+
+  .pinboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+
+  .pin-card {
+    padding: 0.45rem 0.45rem 0.7rem;
+  }
+
+  .pin-card:nth-child(odd),
+  .pin-card:nth-child(even) {
+    transform: none;
+  }
+
+  .pin-tag {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.45rem;
+  }
+
+  .pin-card figcaption strong {
+    font-size: 0.84rem;
+  }
+
+  .pin-card figcaption span:not(.pin-tag) {
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  .review-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
   }
 }
 
