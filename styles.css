@@ -501,7 +501,7 @@ section.band-soft {
 
 .service-options {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 0.65rem;
 }
 
@@ -555,7 +555,7 @@ section.band-soft {
   outline-offset: 2px;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 640px) {
   .service-options {
     grid-template-columns: 1fr;
   }
