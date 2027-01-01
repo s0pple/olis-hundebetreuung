@@ -301,6 +301,23 @@
       </div>
     </section>
 
+    <!-- Über mich -->
+    <section id="ueber-mich" class="band">
+      <div class="container">
+        <div class="section-head">
+          <h2>Über mich</h2>
+        </div>
+        <div class="card">
+          <p>
+            Ich bin mit Hunden und vielen anderen Tieren aufgewachsen – der ruhige, verlässliche Umgang mit Tieren gehört für mich seit meiner Kindheit zum Alltag. Da ich von zu Hause aus arbeite, sind die Gasthunde den ganzen Tag bei mir im Haus und im eingezäunten Garten.
+          </p>
+          <p>
+            Durch meine eigene 17-jährige Hündin und unser kleines Familienrudel bin ich auch mit den Bedürfnissen von älteren Hunden, festen Routinen und Medikamentengabe bestens vertraut. Mir ist wichtig, dass du deinen Hund mit einem wirklich guten Gefühl abgeben kannst.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- Bewertungen -->
     <section id="bewertungen" class="band band-soft">
       <div class="container">
@@ -372,7 +389,11 @@
           </ul>
         </div>
 
-        <form id="contact-form" class="card form-grid" action="https://formspree.io/f/DEIN_ENDPOINT" method="POST" novalidate>
+        <form id="contact-form" class="card form-grid" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" value="DEIN_WEB3FORMS_KEY">
+          <input type="hidden" name="subject" value="Neue Anfrage über olis-hundebetreuung.ch">
+          <input type="hidden" name="from_name" value="Olis Hundebetreuung Webseite">
+          <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off">
           <!-- Hinweis: Nach Domain-Freischaltung entweder Formspree/Web3Forms-Endpoint eintragen oder auf kontakt@olis-hundebetreuung.ch verbinden -->
           <div class="form-row">
             <div class="field">
@@ -431,6 +452,16 @@
         Einzugsgebiet: Schönenberg · Wädenswil · Hütten · Richterswil · Hirzel · Horgen · Wollerau · Zug · Baar · Einsiedeln · Pfäffikon SZ · Lachen
       </div>
     </div>
+    <div class="container">
+      <details style="margin-top: 1rem; max-width: 780px;">
+        <summary style="cursor: pointer; font-weight: 500; color: var(--pet-green-dark);">Datenschutzhinweis (CH-nDSG)</summary>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+          Verantwortlich: Oliver Gwerder, Olis Hundebetreuung, 8824 Schönenberg ZH.
+          Diese Webseite verwendet keine Tracking-Cookies und lädt alle Schriften lokal.
+          Wenn du das Kontaktformular nutzt, werden deine Angaben (Name, E-Mail, optionale Telefonnummer und Nachricht) ausschliesslich zur Beantwortung deiner Betreuungsanfrage verwendet und nicht an Dritte zu Werbezwecken weitergegeben.
+        </p>
+      </details>
+    </div>
   </footer>
 
   <script>
@@ -477,9 +508,9 @@
         }
 
         // Falls Formspree-Endpoint noch Platzhalter ist, sauberer Hinweis statt 404
-        if (form.action.includes("DEIN_ENDPOINT")) {
+        if (form.querySelector('input[name="access_key"]')?.value === "DEIN_WEB3FORMS_KEY") {
           e.preventDefault();
-          statusBox.textContent = "Vorschau-Modus: Sobald der Formular-Endpoint nach Domain-Freischaltung verbunden ist, werden Anfragen direkt an dich gesendet.";
+          statusBox.textContent = "Das Kontaktformular wird gerade noch aktiviert. Bitte versuche es in Kürze erneut.";
           statusBox.classList.add("is-visible");
           return;
         }
