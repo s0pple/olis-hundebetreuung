@@ -372,16 +372,41 @@ section.band-soft {
 }
 
 .price-value {
-  font-size: 1.75rem;
+  font-size: 1.55rem;
   font-weight: 600;
   color: var(--pet-green-dark);
   margin: 0.15rem 0 0;
+  white-space: nowrap;
 }
 
 .price-value small {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 500;
   color: var(--pet-muted);
+}
+
+.included-bar {
+  margin-top: 1.25rem;
+  padding: 1rem 1.35rem;
+  background: var(--pet-surface);
+  border: 1px solid var(--pet-border);
+  border-radius: var(--pet-radius);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.92rem;
+  color: var(--pet-muted);
+}
+
+.included-bar strong {
+  color: var(--pet-charcoal);
+}
+
+.included-bar span::before {
+  content: "✓ ";
+  color: var(--pet-green-dark);
+  font-weight: 700;
 }
 
 .price-cta {
@@ -704,8 +729,8 @@ section.band-soft {
 }
 
 .service-icon {
-  width: 76px;
-  height: 76px;
+  width: 68px;
+  height: 68px;
   object-fit: contain;
   flex-shrink: 0;
 }
