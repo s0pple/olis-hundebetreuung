@@ -202,6 +202,25 @@ p {
   color: var(--pet-green-dark);
 }
 
+.btn-whatsapp {
+  background: #1f8a4c;
+  border-color: #1f8a4c;
+  color: #fff;
+}
+
+.btn-whatsapp:hover,
+.btn-whatsapp:focus-visible {
+  background: #176d3b;
+  border-color: #176d3b;
+}
+
+.contact-direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin: 1.25rem 0;
+}
+
 /* Hero */
 .hero {
   padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2.5rem, 5vw, 4rem);
@@ -989,6 +1008,7 @@ section.band-soft {
   }
 
   .hero-actions .btn,
+  .contact-direct .btn,
   #contact-form button[type="submit"] {
     width: 100%;
     padding: 0.68rem 1.2rem;
