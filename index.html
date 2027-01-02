@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://olis-hundebetreuung.ch/">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20270102">
+  <link rel="stylesheet" href="styles.css?v=20270102b">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
@@ -415,7 +415,7 @@
         </div>
 
         <div class="breed-clusters">
-          <article class="breed-cluster" data-cluster="klein">
+          <article class="breed-cluster" data-cluster="klein" role="button" tabindex="0" aria-pressed="false">
             <h3>Kleine Hunde</h3>
             <p class="breed-cluster-meta">Bis ca. 10 kg · auch sensible &amp; ältere Hunde</p>
             <ul class="breed-chips">
@@ -431,7 +431,7 @@
             </ul>
           </article>
 
-          <article class="breed-cluster" data-cluster="mittel">
+          <article class="breed-cluster" data-cluster="mittel" role="button" tabindex="0" aria-pressed="false">
             <h3>Mittelgrosse Hunde</h3>
             <p class="breed-cluster-meta">Ca. 10–25 kg · verspielt, aktiv &amp; verschmust</p>
             <ul class="breed-chips">
@@ -447,7 +447,7 @@
             </ul>
           </article>
 
-          <article class="breed-cluster" data-cluster="gross">
+          <article class="breed-cluster" data-cluster="gross" role="button" tabindex="0" aria-pressed="false">
             <h3>Grosse Hunde</h3>
             <p class="breed-cluster-meta">Ab ca. 25 kg · viel Platz &amp; ruhige Führung</p>
             <ul class="breed-chips">
@@ -632,7 +632,10 @@
       const clusters = document.querySelectorAll(".breed-cluster");
 
       if (filterButtons.length) {
+        let currentFilter = "all";
+
         const applyFilter = (selected) => {
+          currentFilter = selected;
           filterButtons.forEach((btn) => {
             btn.setAttribute("aria-pressed", btn.dataset.filter === selected ? "true" : "false");
           });
@@ -641,18 +644,32 @@
           });
           clusters.forEach((cluster) => {
             const match = selected === "all" || cluster.dataset.cluster === selected;
+            const active = selected !== "all" && match;
             cluster.classList.toggle("is-dimmed", !match);
-            cluster.classList.toggle("is-active", selected !== "all" && match);
+            cluster.classList.toggle("is-active", active);
+            cluster.setAttribute("aria-pressed", active ? "true" : "false");
           });
         };
 
+        const toggleFilter = (target) => {
+          const next = target !== "all" && target === currentFilter ? "all" : target;
+          if (document.startViewTransition) {
+            document.startViewTransition(() => applyFilter(next));
+          } else {
+            applyFilter(next);
+          }
+        };
+
         filterButtons.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const selected = btn.dataset.filter;
-            if (document.startViewTransition) {
-              document.startViewTransition(() => applyFilter(selected));
-            } else {
-              applyFilter(selected);
+          btn.addEventListener("click", () => toggleFilter(btn.dataset.filter));
+        });
+
+        clusters.forEach((cluster) => {
+          cluster.addEventListener("click", () => toggleFilter(cluster.dataset.cluster));
+          cluster.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleFilter(cluster.dataset.cluster);
             }
           });
         });

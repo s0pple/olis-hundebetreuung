@@ -898,7 +898,15 @@ section.band-soft {
   border: 1.5px solid var(--pet-border);
   border-radius: var(--pet-radius);
   padding: 1.35rem;
-  transition: opacity 180ms ease, border-color 180ms ease;
+  cursor: pointer;
+  transition: opacity 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.breed-cluster:hover,
+.breed-cluster:focus-visible {
+  border-color: var(--pet-green);
+  outline: none;
+  box-shadow: 0 6px 18px rgba(20, 114, 83, 0.08);
 }
 
 .breed-cluster.is-dimmed {
